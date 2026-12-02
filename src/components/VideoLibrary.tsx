@@ -19,9 +19,10 @@ function thumb(id: string, size: "maxresdefault" | "hqdefault" = "hqdefault") {
 }
 
 export default function VideoLibrary({ videos }: { videos: Video[] }) {
-  const [current, setCurrent] = useState(videos[0]);
+  const featured = videos.find((v) => v.category === "Sunday") ?? videos[0];
+  const [current, setCurrent] = useState(featured);
   const [playing, setPlaying] = useState(false);
-  const [filter, setFilter] = useState<(typeof filters)[number]>("All");
+  const [filter, setFilter] = useState<(typeof filters)[number]>(featured.category === "Sunday" ? "Sunday" : "All");
   const [showAll, setShowAll] = useState(false);
   const playerRef = useRef<HTMLDivElement>(null);
 
@@ -65,7 +66,11 @@ export default function VideoLibrary({ videos }: { videos: Video[] }) {
         </div>
         <div className="text-white">
           <p className="eyebrow mb-3 text-gold-300">
-            {current === videos[0] ? "Latest Service" : filterLabels[current.category]}
+            {current.id === featured.id
+              ? featured.category === "Sunday"
+                ? "Latest Sunday Service"
+                : "Latest Service"
+              : filterLabels[current.category]}
           </p>
           <h3 className="font-serif text-3xl leading-tight font-semibold sm:text-4xl">{current.title}</h3>
           <p className="mt-3 text-white/60">{dateFmt.format(new Date(current.published))}</p>

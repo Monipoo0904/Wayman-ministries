@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 
-/** Muted, looping background clip from a Wayman Temple worship service. */
+/** Muted, looping background clip excerpted from a Sunday service. */
 export default function HeroVideo() {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(true);

@@ -10,7 +10,7 @@ import { YoutubeIcon, FacebookIcon } from "@/components/icons";
 import { campuses, channelId, contact, links, prayerCall, purpose, visionOfTheHouse } from "@/lib/site";
 import { getVideos } from "@/lib/youtube";
 import { getUpcomingEvents } from "@/lib/events";
-import { dayKey, dayOfMonth, formatTime, formatWeekday } from "@/lib/eventFormat";
+import { dayKey, dayOfMonth, formatMonthShort, formatTime } from "@/lib/eventFormat";
 
 const resources = [
   { name: "Wayman Academy of the Arts", url: links.academy, label: "www.waymanacademy.org", img: "/images/emblem-academy.jpg" },
@@ -84,7 +84,7 @@ export default async function HomePage() {
                 <li key={e.id} className="w-64 shrink-0 snap-start">
                   <a href="#events" className="flex h-full gap-4 rounded-2xl bg-white p-4 ring-1 ring-cream-200 transition-shadow hover:shadow-lg hover:shadow-plum-900/5">
                     <span className="flex h-14 w-12 shrink-0 flex-col items-center justify-center rounded-xl bg-plum-700 text-white">
-                      <span className="text-[10px] font-semibold tracking-wider uppercase">{formatWeekday(dayKey(e))}</span>
+                      <span className="text-[10px] font-semibold tracking-wider uppercase">{formatMonthShort(dayKey(e))}</span>
                       <span className="font-serif text-xl leading-none font-semibold">{dayOfMonth(dayKey(e))}</span>
                     </span>
                     <span className="min-w-0">

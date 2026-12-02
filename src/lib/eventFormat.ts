@@ -8,11 +8,13 @@ const fmt = (opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-US
 const timeFmt = fmt({ hour: "numeric", minute: "2-digit" });
 const dayFmt = fmt({ weekday: "long", month: "long", day: "numeric" });
 const shortDayFmt = fmt({ weekday: "short" });
+const shortMonthFmt = fmt({ month: "short" });
 const monthFmt = fmt({ month: "long", year: "numeric" });
 
 export const dayKey = (e: ChurchEvent) => e.start.slice(0, 10);
 export const formatDay = (key: string) => dayFmt.format(asDate(key));
 export const formatWeekday = (key: string) => shortDayFmt.format(asDate(key));
+export const formatMonthShort = (key: string) => shortMonthFmt.format(asDate(key));
 export const formatMonth = (key: string) => monthFmt.format(asDate(key));
 export const dayOfMonth = (key: string) => Number(key.slice(8, 10));
 
